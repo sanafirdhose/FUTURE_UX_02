@@ -1,623 +1,325 @@
-// ========================================
-// NATURALS SALON - APPOINTMENT BOOKING APP
+// NATURALS SALON - APPOINTMENT BOOKING
 // Future Interns UI/UX Task 2
-// ========================================
 
+let selectedService = "", selectedDate = "", selectedTime = "", preferredPeriod = "";
+let customerName = "", customerPhone = "", customerEmail = "";
+let bookingReference = "", currentStep = 1, bookingSubmitted = false;
 
-// 1. BOOKING DATA
-
-let selectedService = "";
-let selectedDate = "";
-let selectedTime = "";
-
-let customerName = "";
-let customerPhone = "";
-let customerEmail = "";
-let customerMessage = "";
-
-let bookingReference = "";
-let currentStep = 1;
-let bookingSubmitted = false;
-
-
-// Demo time slots.
-// Replace these with actual branch hours after confirmation.
-
+// Demo slots. Replace with real branch hours after confirmation.
 const timeSlots = [
-    "10:00 AM",
-    "11:00 AM",
-    "12:00 PM",
-    "01:00 PM",
-    "02:00 PM",
-    "03:00 PM",
-    "04:00 PM",
-    "05:00 PM",
-    "06:00 PM",
-    "07:00 PM",
-    "08:00 PM"
+    "10:00 AM", "11:00 AM", "12:00 PM", "01:00 PM", "02:00 PM", "03:00 PM",
+    "04:00 PM", "05:00 PM", "06:00 PM", "07:00 PM", "08:00 PM"
 ];
 
-
-// Fixed unavailable slots for demonstration only.
-// Keys are days from today (0 = today, 1 = tomorrow, ...).
-// These are NOT real salon booking records.
-
-const bookedSlots = {
-    1: ["11:00 AM"],
-    2: ["02:00 PM"],
-    4: ["04:00 PM"],
-    5: ["12:00 PM"]
-};
+// Demo only. Keys are days from today (0 = today). Not real booking data.
+const bookedSlots = { 1: ["11:00 AM"], 2: ["02:00 PM"], 4: ["04:00 PM"], 5: ["12:00 PM"] };
 
 
-// ========================================
-// 2. SCREEN SWITCHING
-// ========================================
+// ===== SCREENS AND NAVIGATION =====
 
 function showScreen(screenId) {
-
-    document.querySelectorAll(".screen").forEach(screen => {
-        screen.classList.remove("active");
-    });
-
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
     document.getElementById(screenId).classList.add("active");
-
-    const backButton = document.getElementById("backButton");
-
-    if (backButton) {
-        backButton.style.display =
-            screenId === "bookingScreen" ? "block" : "none";
-    }
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    document.querySelectorAll(".nav-links a").forEach(a =>
+        a.classList.toggle("active", a.dataset.page === screenId)
+    );
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function openPage(pageId) {
+    if (bookingSubmitted) goHome();
+    showScreen(pageId);
+}
 
 function startBooking() {
-
-    if (bookingSubmitted) return;
-
-    showScreen("bookingScreen");
+    openPage("contactScreen");
     goToStep(1);
 }
 
 
-// Kept for compatibility with older button markup.
+// ===== SELECTION HELPERS =====
 
-function showHome() {
-    goHome();
+function markSelected(selector, button) {
+    document.querySelectorAll(selector).forEach(el => {
+        el.classList.remove("selected");
+        el.setAttribute("aria-pressed", "false");
+    });
+    button.classList.add("selected");
+    button.setAttribute("aria-pressed", "true");
 }
 
 
-// ========================================
-// 3. SERVICE SELECTION
-// ========================================
+// ===== STEP 1: SERVICE AND TIME OF DAY =====
 
 function selectService(button, serviceName) {
-
     if (bookingSubmitted) return;
-
-    document.querySelectorAll(".service-card").forEach(card => {
-        card.classList.remove("selected");
-        card.setAttribute("aria-pressed", "false");
-    });
-
-    button.classList.add("selected");
-    button.setAttribute("aria-pressed", "true");
-
+    markSelected(".service-card", button);
     selectedService = serviceName;
-
     document.getElementById("serviceContinue").disabled = false;
-
     document.getElementById("serviceError").textContent = "";
 }
 
-
-// ========================================
-// 4. DATE GENERATION
-// ========================================
-
-function getLocalDate(date) {
-
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-
-    return `${year}-${month}-${day}`;
+function selectPeriod(button, period) {
+    if (bookingSubmitted) return;
+    markSelected(".period-chip", button);
+    preferredPeriod = period;
 }
 
 
+// ===== STEP 3: DATE AND TIME =====
+
+function getLocalDate(date) {
+    return [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, "0"),
+        String(date.getDate()).padStart(2, "0")
+    ].join("-");
+}
+
+function daysFromToday(dateValue) {
+    const [y, m, d] = dateValue.split("-").map(Number);
+    const t = new Date();
+    return Math.round(
+        (Date.UTC(y, m - 1, d) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 86400000
+    );
+}
+
 function renderDateGrid() {
-
-    const dateGrid = document.getElementById("dateGrid");
-
-    dateGrid.innerHTML = "";
-
-    const today = new Date();
+    const grid = document.getElementById("dateGrid");
+    grid.innerHTML = "";
 
     for (let i = 0; i < 7; i++) {
+        const date = new Date();
+        date.setDate(date.getDate() + i);
 
-        const date = new Date(today);
-        date.setDate(today.getDate() + i);
+        const value = getLocalDate(date);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "date-chip";
+        btn.setAttribute("aria-pressed", "false");
+        btn.innerHTML =
+            `<span>${date.toLocaleDateString("en-IN", { weekday: "short" })}</span>` +
+            `<strong>${date.getDate()}</strong>` +
+            `<small>${date.toLocaleDateString("en-IN", { month: "short" })}</small>`;
 
-        const dateValue = getLocalDate(date);
-
-        const button = document.createElement("button");
-
-        button.type = "button";
-        button.className = "date-chip";
-
-        button.innerHTML = `
-            <span>${date.toLocaleDateString("en-IN", {
-                weekday: "short"
-            })}</span>
-            <strong>${date.getDate()}</strong>
-            <small>${date.toLocaleDateString("en-IN", {
-                month: "short"
-            })}</small>
-        `;
-
-        button.setAttribute("aria-pressed", "false");
-
-        button.addEventListener("click", function () {
-            selectDate(dateValue, button);
-        });
-
-        dateGrid.appendChild(button);
+        btn.addEventListener("click", () => selectDate(value, btn));
+        grid.appendChild(btn);
     }
 
     renderTimeGrid();
 }
 
-
-// ========================================
-// 5. DATE SELECTION
-// ========================================
-
-function selectDate(dateValue, button) {
-
+function selectDate(value, button) {
     if (bookingSubmitted) return;
-
-    selectedDate = dateValue;
-
+    selectedDate = value;
     selectedTime = "";
-
-    document.querySelectorAll(".date-chip").forEach(chip => {
-        chip.classList.remove("selected");
-        chip.setAttribute("aria-pressed", "false");
-    });
-
-    button.classList.add("selected");
-    button.setAttribute("aria-pressed", "true");
-
+    markSelected(".date-chip", button);
     document.getElementById("dateError").textContent = "";
-
     renderTimeGrid();
 }
 
-
-// ========================================
-// 6. TIME SLOT GENERATION
-// ========================================
-
-// True if the slot is earlier than the current time on the selected day.
-
+// True if the slot has already passed today.
 function isPastSlot(dateValue, time) {
-
-    if (!dateValue) return false;
-
     const now = new Date();
-
     if (dateValue !== getLocalDate(now)) return false;
 
     const [, h, m, period] = time.match(/^(\d{1,2}):(\d{2})\s(AM|PM)$/);
-
     const hour = (Number(h) % 12) + (period === "PM" ? 12 : 0);
-
     return hour * 60 + Number(m) <= now.getHours() * 60 + now.getMinutes();
 }
 
-
 function renderTimeGrid() {
+    const grid = document.getElementById("timeGrid");
+    grid.innerHTML = "";
 
-    const timeGrid = document.getElementById("timeGrid");
-
-    timeGrid.innerHTML = "";
+    const day = selectedDate ? daysFromToday(selectedDate) : -1;
 
     timeSlots.forEach(time => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "time-chip";
+        btn.textContent = time;
 
-        const button = document.createElement("button");
-
-        button.type = "button";
-        button.className = "time-chip";
-        button.textContent = time;
-
-        const selectedDay = selectedDate
-            ? new Date(selectedDate + "T00:00:00")
-            : null;
-
-        const today = new Date();
-
-        const dayDifference = selectedDay
-            ? Math.round(
-                (Date.UTC(
-                    selectedDay.getFullYear(),
-                    selectedDay.getMonth(),
-                    selectedDay.getDate()
-                ) -
-                Date.UTC(
-                    today.getFullYear(),
-                    today.getMonth(),
-                    today.getDate()
-                )) / 86400000
-            )
-            : -1;
-
-        const unavailable =
+        const unavailable = !!selectedDate && (
             isPastSlot(selectedDate, time) ||
-            (dayDifference >= 0 &&
-            (bookedSlots[dayDifference] || []).includes(time));
+            (day >= 0 && (bookedSlots[day] || []).includes(time))
+        );
 
         if (!selectedDate) {
-
-            button.disabled = true;
-            button.title = "Select a date first";
-
+            btn.disabled = true;
+            btn.title = "Select a date first";
         } else if (unavailable) {
-
-            button.disabled = true;
-            button.classList.add("unavailable");
-            button.textContent = time + " · Unavailable";
-            button.title = "Unavailable in this demo";
-
+            btn.disabled = true;
+            btn.classList.add("unavailable");
+            btn.textContent = time + " · Unavailable";
+            btn.title = "Unavailable in this demo";
         } else {
-
-            button.addEventListener("click", function () {
-                selectTime(button, time);
-            });
-
+            btn.addEventListener("click", () => selectTime(btn, time));
         }
 
-        if (selectedTime === time && !unavailable) {
+        const isSelected = selectedTime === time && !unavailable;
+        if (isSelected) btn.classList.add("selected");
+        btn.setAttribute("aria-pressed", String(isSelected));
 
-            button.classList.add("selected");
-            button.setAttribute("aria-pressed", "true");
-
-        } else {
-
-            button.setAttribute("aria-pressed", "false");
-
-        }
-
-        timeGrid.appendChild(button);
+        grid.appendChild(btn);
     });
 }
 
-
-// ========================================
-// 7. TIME SELECTION
-// ========================================
-
 function selectTime(button, time) {
-
     if (bookingSubmitted || !selectedDate) return;
-
     selectedTime = time;
-
-    document.querySelectorAll(".time-chip").forEach(chip => {
-        chip.classList.remove("selected");
-        chip.setAttribute("aria-pressed", "false");
-    });
-
-    button.classList.add("selected");
-    button.setAttribute("aria-pressed", "true");
-
+    markSelected(".time-chip", button);
     document.getElementById("dateError").textContent = "";
 }
 
 
-// ========================================
-// 8. FORM VALIDATION
-// ========================================
+// ===== STEP 2: DETAILS VALIDATION =====
 
 function validateDetails() {
+    const fields = [
+        {
+            input: "customerName", error: "nameError",
+            ok: v => v.length >= 2,
+            msg: "Please enter your full name (at least 2 letters)."
+        },
+        {
+            input: "phone", error: "phoneError",
+            ok: v => /^[6-9][0-9]{9}$/.test(v),
+            msg: "Please enter a valid 10-digit mobile number."
+        },
+        {
+            input: "email", error: "emailError",
+            ok: v => v === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+            msg: "Please enter a valid email address."
+        }
+    ];
 
     let valid = true;
+    let firstInvalid = null;
 
-    const nameInput = document.getElementById("customerName");
-    const phoneInput = document.getElementById("phone");
-    const emailInput = document.getElementById("email");
+    fields.forEach(f => {
+        const el = document.getElementById(f.input);
+        const value = el.value.trim();
+        const ok = f.ok(value);
 
-    const nameError = document.getElementById("nameError");
-    const phoneError = document.getElementById("phoneError");
-    const emailError = document.getElementById("emailError");
+        document.getElementById(f.error).textContent = ok ? "" : f.msg;
+        el.setAttribute("aria-invalid", String(!ok));
 
-    // Clear previous errors
-
-    nameError.textContent = "";
-    phoneError.textContent = "";
-    emailError.textContent = "";
-
-    nameInput.removeAttribute("aria-invalid");
-    phoneInput.removeAttribute("aria-invalid");
-    emailInput.removeAttribute("aria-invalid");
-
-    // Validate name
-
-    const name = nameInput.value.trim();
-
-    if (name.length < 2) {
-
-        nameError.textContent =
-            "Please enter your full name (at least 2 letters).";
-
-        nameInput.setAttribute("aria-invalid", "true");
-
-        valid = false;
-    }
-
-    // Validate phone number (Indian mobile: starts with 6, 7, 8 or 9)
-
-    const phone = phoneInput.value.trim();
-
-    if (!/^[6-9][0-9]{9}$/.test(phone)) {
-
-        phoneError.textContent =
-            "Please enter a valid 10-digit mobile number.";
-
-        phoneInput.setAttribute("aria-invalid", "true");
-
-        valid = false;
-    }
-
-    // Validate optional email
-
-    const email = emailInput.value.trim();
-
-    if (
-        email !== "" &&
-        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-    ) {
-
-        emailError.textContent =
-            "Please enter a valid email address.";
-
-        emailInput.setAttribute("aria-invalid", "true");
-
-        valid = false;
-    }
+        if (!ok) {
+            valid = false;
+            firstInvalid = firstInvalid || el;
+        }
+    });
 
     if (!valid) {
-
-        const firstInvalid = document.querySelector(
-            '[aria-invalid="true"]'
-        );
-
-        if (firstInvalid) {
-            firstInvalid.focus();
-        }
-
+        firstInvalid.focus();
         return false;
     }
 
-    // Save valid customer details
-
-    customerName = name;
-    customerPhone = phone;
-    customerEmail = email;
-    customerMessage =
-        document.getElementById("message").value.trim();
-
+    customerName = document.getElementById("customerName").value.trim();
+    customerPhone = document.getElementById("phone").value.trim();
+    customerEmail = document.getElementById("email").value.trim();
     return true;
 }
 
 
-// ========================================
-// 9. STEP HANDLING
-// ========================================
+// ===== STEP HANDLING =====
 
 function goToStep(stepNumber) {
-
     if (bookingSubmitted) return;
 
-    // Check service before moving to Step 2
-
+    // Step 2 onwards needs a service
     if (stepNumber > 1 && !selectedService) {
-
         document.getElementById("serviceError").textContent =
             "Please select a service before continuing.";
-
         return;
     }
 
-    // Check date and time before moving to Step 3
-
-    if (stepNumber > 2) {
-
-        if (!selectedDate || !selectedTime) {
-
-            document.getElementById("dateError").textContent =
-                "Please select both a date and a time slot.";
-
-            return;
-        }
+    // Step 3 onwards needs valid contact details
+    if (stepNumber > 2 && !validateDetails()) {
+        return;
     }
 
-    // Check customer information before moving to Step 4
+    // Step 4 onwards needs a date and time slot
+    if (stepNumber > 3 && (!selectedDate || !selectedTime)) {
+        document.getElementById("dateError").textContent =
+            "Please select both a date and a time slot.";
+        return;
+    }
 
     if (stepNumber === 4) {
-
-        if (!validateDetails()) {
-            return;
-        }
-
         fillSummary();
     }
 
-    // Update visible step
-
     currentStep = stepNumber;
 
-    document.querySelectorAll(".booking-step").forEach(step => {
-        step.classList.remove("active");
-    });
+    document.querySelectorAll(".booking-step").forEach(s => s.classList.remove("active"));
+    document.getElementById("step" + stepNumber).classList.add("active");
 
-    document.getElementById("step" + stepNumber)
-        .classList.add("active");
-
-    // Update progress label
-
-    document.getElementById("stepLabel").textContent =
-        `Step ${stepNumber} of 4`;
-
-    // Update progress bar
-
-    document.getElementById("progressFill").style.width =
-        `${stepNumber * 25}%`;
+    document.getElementById("stepLabel").textContent = `Step ${stepNumber} of 4`;
+    document.getElementById("progressFill").style.width = `${stepNumber * 25}%`;
 
     document.getElementById("dateError").textContent = "";
     document.getElementById("serviceError").textContent = "";
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 
-// ========================================
-// 10. BOOKING SUMMARY
-// ========================================
+// ===== REVIEW =====
 
 function formatSelectedDate(dateValue) {
-
     if (!dateValue) return "Not selected";
-
-    const date = new Date(dateValue + "T00:00:00");
-
-    return date.toLocaleDateString("en-IN", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric"
+    return new Date(dateValue + "T00:00:00").toLocaleDateString("en-IN", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
     });
 }
 
-
 function fillSummary() {
-
-    document.getElementById("summaryService").textContent =
-        selectedService;
-
-    document.getElementById("summaryDate").textContent =
-        formatSelectedDate(selectedDate);
-
-    document.getElementById("summaryTime").textContent =
-        selectedTime;
-
-    document.getElementById("summaryName").textContent =
-        customerName;
-
-    document.getElementById("summaryPhone").textContent =
-        customerPhone;
-
-    document.getElementById("summaryEmail").textContent =
-        customerEmail || "Not provided";
+    document.getElementById("summaryService").textContent = selectedService;
+    document.getElementById("summaryPeriod").textContent = preferredPeriod || "Any time";
+    document.getElementById("summaryDate").textContent = formatSelectedDate(selectedDate);
+    document.getElementById("summaryTime").textContent = selectedTime;
+    document.getElementById("summaryName").textContent = customerName;
+    document.getElementById("summaryPhone").textContent = customerPhone;
+    document.getElementById("summaryEmail").textContent = customerEmail || "Not provided";
 }
 
 
-// ========================================
-// 11. CONFIRM BOOKING REQUEST
-// ========================================
+// ===== SUBMIT =====
 
 function confirmBooking() {
-
     if (bookingSubmitted) return;
 
-    // Final safety validation
-
-    if (
-        !selectedService ||
-        !selectedDate ||
-        !selectedTime ||
-        !customerName ||
-        !customerPhone
-    ) {
-
+    if (!selectedService || !selectedDate || !selectedTime || !customerName || !customerPhone) {
         document.getElementById("reviewError").textContent =
             "Please check your booking details before submitting.";
-
         return;
     }
 
-    // Prevent duplicate submission
-
     bookingSubmitted = true;
 
-    const submitButton = document.querySelector(
-        "#step4 .primary-btn"
-    );
+    const submit = document.querySelector("#step4 .primary-btn");
+    submit.disabled = true;
+    submit.textContent = "Request Submitted";
 
-    submitButton.disabled = true;
-    submitButton.textContent = "Request Submitted";
+    bookingReference = "NAT-" + Math.floor(100000 + Math.random() * 900000);
 
-    // Generate unique reference number
-
-    const randomNumber = Math.floor(
-        100000 + Math.random() * 900000
-    );
-
-    bookingReference = "NAT-" + randomNumber;
-
-    // Fill confirmation details
-
-    document.getElementById("referenceNumber").textContent =
-        bookingReference;
-
+    document.getElementById("referenceNumber").textContent = bookingReference;
     document.getElementById("confirmService").textContent =
-        "Service: " + selectedService;
-
+        "Service: " + selectedService +
+        (preferredPeriod ? " · Preferred: " + preferredPeriod : "");
     document.getElementById("confirmDate").textContent =
         "Date: " + formatSelectedDate(selectedDate);
-
-    document.getElementById("confirmTime").textContent =
-        "Time: " + selectedTime;
-
-    // Show confirmation screen
+    document.getElementById("confirmTime").textContent = "Time: " + selectedTime;
 
     showScreen("confirmationScreen");
 }
 
 
-// ========================================
-// 12. BACK NAVIGATION
-// ========================================
-
-function goBack() {
-
-    if (bookingSubmitted) return;
-
-    if (currentStep === 1) {
-
-        showScreen("welcomeScreen");
-
-    } else {
-
-        goToStep(currentStep - 1);
-
-    }
-}
-
-
-// ========================================
-// 13. LOGO CLICK (WITH CONFIRMATION)
-// ========================================
+// ===== LEAVING AND RESET =====
 
 function confirmLeave(event) {
-
     event.preventDefault();
 
     if (
@@ -631,185 +333,89 @@ function confirmLeave(event) {
     goHome();
 }
 
-
-// ========================================
-// 14. RESET AND HOME
-// ========================================
-
 function goHome() {
-
-    // Reset booking data
-
     selectedService = "";
     selectedDate = "";
     selectedTime = "";
-
+    preferredPeriod = "";
     customerName = "";
     customerPhone = "";
     customerEmail = "";
-    customerMessage = "";
-
     bookingReference = "";
-
     currentStep = 1;
     bookingSubmitted = false;
 
-    // Reset form
+    document.getElementById("customerForm").reset();
 
-    const form = document.getElementById("customerForm");
-
-    if (form) {
-        form.reset();
-    }
-
-    // Reset service selections
-
-    document.querySelectorAll(".service-card").forEach(card => {
-        card.classList.remove("selected");
-        card.setAttribute("aria-pressed", "false");
+    document.querySelectorAll(".service-card, .period-chip, .date-chip, .time-chip").forEach(el => {
+        el.classList.remove("selected");
+        el.setAttribute("aria-pressed", "false");
     });
-
-    // Disable Continue button
 
     document.getElementById("serviceContinue").disabled = true;
+    document.querySelectorAll(".error-message").forEach(e => e.textContent = "");
 
-    // Clear errors
-
-    document.querySelectorAll(".error-message").forEach(error => {
-        error.textContent = "";
-    });
-
-    // Reset submit button
-
-    const submitButton = document.querySelector(
-        "#step4 .primary-btn"
-    );
-
-    submitButton.disabled = false;
-    submitButton.textContent = "Submit Request";
-
-    // Reset date and time
+    const submit = document.querySelector("#step4 .primary-btn");
+    submit.disabled = false;
+    submit.innerHTML = "Submit Request <span>→</span>";
 
     renderDateGrid();
-
-    // Return to Step 1
-
     goToStep(1);
-
-    // Return to Welcome screen
-
-    showScreen("welcomeScreen");
+    showScreen("homeScreen");
 }
 
 
-// ========================================
-// 15. ADD TO CALENDAR (.ICS DOWNLOAD)
-// ========================================
+// ===== ADD TO CALENDAR (.ics DOWNLOAD) =====
 
 function addToCalendar() {
+    if (!bookingSubmitted || !selectedDate || !selectedTime) return;
 
-    if (!bookingSubmitted || !selectedDate || !selectedTime) {
-        return;
-    }
+    const [y, mo, d] = selectedDate.split("-").map(Number);
+    const m = selectedTime.match(/^(\d{1,2}):(\d{2})\s(AM|PM)$/);
+    if (!m) return;
 
-    const [year, month, day] = selectedDate.split("-").map(Number);
+    let hour = Number(m[1]) % 12;
+    if (m[3] === "PM") hour += 12;
 
-    const timeMatch = selectedTime.match(
-        /^(\d{1,2}):(\d{2})\s(AM|PM)$/
-    );
+    const start = new Date(y, mo - 1, d, hour, Number(m[2]));
 
-    if (!timeMatch) return;
+    const pad = n => String(n).padStart(2, "0");
+    const local = dt =>
+        `${dt.getFullYear()}${pad(dt.getMonth() + 1)}${pad(dt.getDate())}` +
+        `T${pad(dt.getHours())}${pad(dt.getMinutes())}00`;
 
-    let hour = Number(timeMatch[1]);
-    const minute = Number(timeMatch[2]);
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
 
-    if (timeMatch[3] === "PM" && hour !== 12) {
-        hour += 12;
-    }
-
-    if (timeMatch[3] === "AM" && hour === 12) {
-        hour = 0;
-    }
-
-    const appointmentDate = new Date(
-        year, month - 1, day, hour, minute
-    );
-
-    // Local time without timezone suffix (floating time)
-
-    function toICSDate(date) {
-
-        return (
-            date.getFullYear() +
-            String(date.getMonth() + 1).padStart(2, "0") +
-            String(date.getDate()).padStart(2, "0") +
-            "T" +
-            String(date.getHours()).padStart(2, "0") +
-            String(date.getMinutes()).padStart(2, "0") +
-            "00"
-        );
-    }
-
-    // UTC timestamp for DTSTAMP
-
-    const dtStamp =
-        new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-
-    const eventText = [
+    const ics = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
         "PRODID:-//Naturals Salon//Appointment Request//EN",
         "BEGIN:VEVENT",
-        "UID:" + bookingReference + "@naturals-demo",
-        "DTSTAMP:" + dtStamp,
-        "DTSTART:" + toICSDate(appointmentDate),
+        `UID:${bookingReference}@naturals-demo`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART:${local(start)}`,
         "SUMMARY:Naturals Salon Appointment Request",
-        "DESCRIPTION:Service: " + selectedService +
-            ". Reference: " + bookingReference +
-            ". This is a demo request, not a confirmed booking.",
+        `DESCRIPTION:Service: ${selectedService}. Reference: ${bookingReference}. Demo request, not a confirmed booking.`,
         "LOCATION:Naturals Unisex Salon, Arumbakkam, Chennai",
         "END:VEVENT",
         "END:VCALENDAR"
     ].join("\r\n");
 
-    const blob = new Blob(
-        [eventText],
-        { type: "text/calendar;charset=utf-8" }
-    );
-
-    const url = URL.createObjectURL(blob);
-
-    const downloadLink = document.createElement("a");
-
-    downloadLink.href = url;
-    downloadLink.download = "Naturals-Appointment.ics";
-
-    document.body.appendChild(downloadLink);
-
-    downloadLink.click();
-
-    downloadLink.remove();
-
+    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "Naturals-Appointment.ics";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
     URL.revokeObjectURL(url);
 }
 
 
-// ========================================
-// 16. PAGE INITIALIZATION
-// ========================================
+// ===== PAGE LOAD =====
 
-document.addEventListener("DOMContentLoaded", function () {
-
-    // Generate date and time chips
-
+document.addEventListener("DOMContentLoaded", () => {
     renderDateGrid();
-
-    // Welcome screen only on initial load
-
-    showScreen("welcomeScreen");
-
-    // Ensure booking steps start at Step 1
-
+    showScreen("homeScreen");
     goToStep(1);
-
 });
