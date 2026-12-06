@@ -254,24 +254,25 @@ function validateDetails() {
 // ===== STEP HANDLING =====
 
 function goToStep(stepNumber) {
+
     if (bookingSubmitted) return;
 
-    // Step 2 onwards needs a service
+    // Step 2 (Date & Time) needs a service
     if (stepNumber > 1 && !selectedService) {
         document.getElementById("serviceError").textContent =
             "Please select a service before continuing.";
         return;
     }
 
-    // Step 3 onwards needs valid contact details
-    if (stepNumber > 2 && !validateDetails()) {
+    // Step 3 (Your Details) needs a date and a time slot
+    if (stepNumber > 2 && (!selectedDate || !selectedTime)) {
+        document.getElementById("dateError").textContent =
+            "Please select both a date and a time slot.";
         return;
     }
 
-    // Step 4 onwards needs a date and time slot
-    if (stepNumber > 3 && (!selectedDate || !selectedTime)) {
-        document.getElementById("dateError").textContent =
-            "Please select both a date and a time slot.";
+    // Step 4 (Review) needs valid contact details
+    if (stepNumber > 3 && !validateDetails()) {
         return;
     }
 
@@ -292,7 +293,6 @@ function goToStep(stepNumber) {
 
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
-
 
 // ===== REVIEW =====
 
