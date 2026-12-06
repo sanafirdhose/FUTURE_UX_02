@@ -926,3 +926,55 @@ hr {
         transition: none !important;
     }
 }
+/* ===== THEME OVERRIDES AND SERVICE IMAGES ===== */
+
+.nav-links a.active {
+    border-bottom-color: var(--amber);
+}
+
+.nav-book {
+    background: var(--amber);
+    border-color: var(--amber);
+}
+
+.primary-btn.nav-book:hover:not(:disabled) {
+    background: #9a4614;
+    border-color: #9a4614;
+}
+
+.primary-btn:disabled {
+    background: #cdbba6;
+    border-color: #cdbba6;
+}
+
+form input,
+form textarea {
+    border-color: #d8c6ae;
+}
+
+.footer {
+    background: var(--green-deep);
+    color: #ead9bf;
+}
+
+.service-thumb {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--mint-soft);
+}
+
+.service-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 600px) {
+    .service-thumb {
+        width: 48px;
+        height: 48px;
+    }
+}
