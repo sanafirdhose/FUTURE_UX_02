@@ -790,28 +790,23 @@ hr {
     }
 }
 /* ===== PALETTE OVERRIDES ===== */
-
 .primary-btn,
 .nav-book,
 .primary-btn:hover:not(:disabled),
 .nav-book:hover {
     color: var(--text);
 }
-
 .date-chip.selected span,
 .date-chip.selected small,
 .date-chip.selected strong {
     color: var(--text);
 }
-
 .slot-row.selected td {
     color: var(--text);
 }
-
 .hero-band .eyebrow {
     color: var(--champagne);
 }
-
 .hero-band {
     box-shadow: inset 0 0 0 1px rgba(244, 217, 160, 0.3);
 }
