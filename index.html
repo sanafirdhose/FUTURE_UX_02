@@ -40,11 +40,7 @@
                 </div>
             </div>
             <div class="home-image">
-                <img
-    class="hero-image"
-    src="images/salon-interior.png"
-    alt="Elegant Naturals-style salon interior"
->
+                <img src="images/hero.jpg" alt="Hair styling at Naturals Unisex Salon">
             </div>
         </div>
     </section>
@@ -54,23 +50,33 @@
         <div class="page-head">
             <p class="eyebrow">OUR SERVICES</p>
             <h2>Services &amp; prices</h2>
-            <p class="helper-text">Prices are placeholders until confirmed with the salon.</p>
+            <p class="helper-text">All prices in ₹.</p>
         </div>
 
         <div class="service-list">
             <div class="list-group">
-                <h3>Hair Services</h3>
-                <div class="price-row"><span>Men's Haircut</span><strong>₹[confirm]</strong></div>
-                <div class="price-row"><span>Women's Haircut</span><strong>₹[confirm]</strong></div>
-                <div class="price-row"><span>Hair Styling &amp; Hair Do</span><strong>₹[confirm]</strong></div>
-                <div class="price-row"><span>Hair Colour</span><strong>₹[confirm]</strong></div>
-                <div class="price-row"><span>Hair Spa</span><strong>₹[confirm]</strong></div>
-                <div class="price-row"><span>Hair Treatments</span><strong>₹[confirm]</strong></div>
+                <h3>Men's</h3>
+                <div class="price-row"><span>Haircut</span><strong>₹100</strong></div>
+                <div class="price-row"><span>Hair styling &amp; hair-do</span><strong>₹150</strong></div>
+                <div class="price-row"><span>Hair colouring</span><strong>₹250</strong></div>
+                <div class="price-row"><span>Hair spa</span><strong>₹300</strong></div>
+                <div class="price-row"><span>Massage</span><strong>₹200</strong></div>
+                <div class="price-row"><span>Hands &amp; feet spa</span><strong>₹250</strong></div>
             </div>
+
             <div class="list-group">
-                <h3>Massage &amp; Spa</h3>
-                <div class="price-row"><span>Massage</span><strong>₹[confirm]</strong></div>
-                <div class="price-row"><span>Hands &amp; Foot Spa</span><strong>₹[confirm]</strong></div>
+                <h3>Women's</h3>
+                <div class="price-row"><span>Haircut</span><strong>₹200</strong></div>
+                <div class="price-row"><span>Hair styling &amp; hair-do</span><strong>₹250</strong></div>
+                <div class="price-row"><span>Hair colouring</span><strong>₹250</strong></div>
+                <div class="price-row"><span>Hair spa</span><strong>₹300</strong></div>
+                <div class="price-row"><span>Massage</span><strong>₹300</strong></div>
+                <div class="price-row"><span>Hands &amp; feet spa</span><strong>₹300</strong></div>
+            </div>
+
+            <div class="list-group">
+                <h3>Hair Treatments</h3>
+                <div class="price-row"><span>Hair treatments</span><strong>Price to be confirmed</strong></div>
             </div>
         </div>
 
@@ -91,62 +97,89 @@
             <div class="progress-fill" id="progressFill"></div>
         </div>
 
-        <!-- STEP 1: SERVICE AND TIME OF DAY -->
+        <!-- STEP 1: SERVICE -->
         <div class="booking-step active" id="step1">
             <h3>Choose your service</h3>
             <p class="helper-text">Select the service you would like to request.</p>
 
+            <h4>Men's</h4>
             <div class="service-grid">
                 <button class="service-card" type="button" onclick="selectService(this, 'Men\'s Haircut')" aria-pressed="false">
-                    <span class="service-icon">✂</span>
-                    <span class="service-info"><strong>Men's Haircut</strong><small>Price to be confirmed</small></span>
+                    <span class="service-thumb"><img src="images/services/mens-haircut.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Men's Haircut</strong><small>₹100</small></span>
                     <span class="service-arrow">↗</span>
                 </button>
+                <button class="service-card" type="button" onclick="selectService(this, 'Men\'s Hair Styling &amp; Hair Do')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/services/hair-styling.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Men's Hair Styling &amp; Hair Do</strong><small>₹150</small></span>
+                    <span class="service-arrow">↗</span>
+                </button>
+                <button class="service-card" type="button" onclick="selectService(this, 'Men\'s Hair Colouring')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/services/hair-colour.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Men's Hair Colouring</strong><small>₹250</small></span>
+                    <span class="service-arrow">↗</span>
+                </button>
+                <button class="service-card" type="button" onclick="selectService(this, 'Men\'s Hair Spa')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/services/hair-spa.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Men's Hair Spa</strong><small>₹300</small></span>
+                    <span class="service-arrow">↗</span>
+                </button>
+                <button class="service-card" type="button" onclick="selectService(this, 'Men\'s Massage')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/services/massage.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Men's Massage</strong><small>₹200</small></span>
+                    <span class="service-arrow">↗</span>
+                </button>
+                <button class="service-card" type="button" onclick="selectService(this, 'Men\'s Hands &amp; Feet Spa')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/services/hands-feet-spa.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Men's Hands &amp; Feet Spa</strong><small>₹250</small></span>
+                    <span class="service-arrow">↗</span>
+                </button>
+            </div>
+
+            <h4>Women's</h4>
+            <div class="service-grid">
                 <button class="service-card" type="button" onclick="selectService(this, 'Women\'s Haircut')" aria-pressed="false">
-                    <span class="service-icon">✂</span>
-                    <span class="service-info"><strong>Women's Haircut</strong><small>Price to be confirmed</small></span>
+                    <span class="service-thumb"><img src="images/services/womens-haircut.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Women's Haircut</strong><small>₹200</small></span>
                     <span class="service-arrow">↗</span>
                 </button>
-                <button class="service-card" type="button" onclick="selectService(this, 'Hair Styling &amp; Hair Do')" aria-pressed="false">
-                    <span class="service-icon">✦</span>
-                    <span class="service-info"><strong>Hair Styling &amp; Hair Do</strong><small>Price to be confirmed</small></span>
+                <button class="service-card" type="button" onclick="selectService(this, 'Women\'s Hair Styling &amp; Hair Do')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/services/hair-styling.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Women's Hair Styling &amp; Hair Do</strong><small>₹250</small></span>
                     <span class="service-arrow">↗</span>
                 </button>
-                <button class="service-card" type="button" onclick="selectService(this, 'Hair Colour')" aria-pressed="false">
-                    <span class="service-icon">✧</span>
-                    <span class="service-info"><strong>Hair Colour</strong><small>Price to be confirmed</small></span>
+                <button class="service-card" type="button" onclick="selectService(this, 'Women\'s Hair Colouring')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/services/hair-colour.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Women's Hair Colouring</strong><small>₹250</small></span>
                     <span class="service-arrow">↗</span>
                 </button>
-                <button class="service-card" type="button" onclick="selectService(this, 'Hair Spa')" aria-pressed="false">
-                    <span class="service-icon">✧</span>
-                    <span class="service-info"><strong>Hair Spa</strong><small>Price to be confirmed</small></span>
+                <button class="service-card" type="button" onclick="selectService(this, 'Women\'s Hair Spa')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/services/hair-spa.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Women's Hair Spa</strong><small>₹300</small></span>
                     <span class="service-arrow">↗</span>
                 </button>
+                <button class="service-card" type="button" onclick="selectService(this, 'Women\'s Massage')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/services/massage.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Women's Massage</strong><small>₹300</small></span>
+                    <span class="service-arrow">↗</span>
+                </button>
+                <button class="service-card" type="button" onclick="selectService(this, 'Women\'s Hands &amp; Feet Spa')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/services/hands-feet-spa.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Women's Hands &amp; Feet Spa</strong><small>₹300</small></span>
+                    <span class="service-arrow">↗</span>
+                </button>
+            </div>
+
+            <h4>Hair Treatments</h4>
+            <div class="service-grid">
                 <button class="service-card" type="button" onclick="selectService(this, 'Hair Treatments')" aria-pressed="false">
-                    <span class="service-icon">✧</span>
+                    <span class="service-thumb"><img src="images/services/hair-treatments.jpg" alt="" loading="lazy"></span>
                     <span class="service-info"><strong>Hair Treatments</strong><small>Price to be confirmed</small></span>
-                    <span class="service-arrow">↗</span>
-                </button>
-                <button class="service-card" type="button" onclick="selectService(this, 'Massage')" aria-pressed="false">
-                    <span class="service-icon">◇</span>
-                    <span class="service-info"><strong>Massage</strong><small>Price to be confirmed</small></span>
-                    <span class="service-arrow">↗</span>
-                </button>
-                <button class="service-card" type="button" onclick="selectService(this, 'Hands &amp; Foot Spa')" aria-pressed="false">
-                    <span class="service-icon">◇</span>
-                    <span class="service-info"><strong>Hands &amp; Foot Spa</strong><small>Price to be confirmed</small></span>
                     <span class="service-arrow">↗</span>
                 </button>
             </div>
 
             <p class="error-message" id="serviceError" role="alert"></p>
-
-            <h4>Preferred time of day <span class="optional">(optional)</span></h4>
-            <div class="period-row">
-                <button class="period-chip" type="button" onclick="selectPeriod(this, 'Morning')" aria-pressed="false">Morning</button>
-                <button class="period-chip" type="button" onclick="selectPeriod(this, 'Afternoon')" aria-pressed="false">Afternoon</button>
-                <button class="period-chip" type="button" onclick="selectPeriod(this, 'Evening')" aria-pressed="false">Evening</button>
-            </div>
 
             <div class="button-row button-row-end">
                 <button class="primary-btn" id="serviceContinue" type="button" onclick="goToStep(2)" disabled>
@@ -155,7 +188,7 @@
             </div>
         </div>
 
-        <!-- STEP 2: YOUR DETAILS -->
+        <!-- STEP 2: DETAILS -->
         <div class="booking-step" id="step2">
             <h3>Your details</h3>
             <p class="helper-text">Enter your contact details for this request.</p>
@@ -221,7 +254,6 @@
                     <button class="edit-btn" type="button" onclick="goToStep(1)">Edit</button>
                 </div>
                 <p id="summaryService">Not selected</p>
-                <p>Preferred time of day: <span id="summaryPeriod">Any time</span></p>
 
                 <hr>
 
@@ -303,10 +335,7 @@
 </main>
 
 <footer class="footer">
-    <a href="#" class="footer-logo" onclick="confirmLeave(event)">Naturals Unisex Salon</a>
-    <p>Arumbakkam Branch · Chennai</p>
-    <p>Student UI/UX Design Project – Future Interns Task 2</p>
-    <p>© 2026 Appointment Booking App Concept</p>
+    <p>Naturals Unisex Salon, Arumbakkam branch, Chennai.</p>
 </footer>
 
 <script src="script.js"></script>
