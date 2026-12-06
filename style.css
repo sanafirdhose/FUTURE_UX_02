@@ -3,19 +3,22 @@
    Future Interns UI/UX Task 2
 ===================================== */
 
-:root {
-    --green: #1f5a40;
-    --green-dark: #163f2d;
-    --green-deep: #0f2e22;
-    --mint: #e6f0e8;
-    --mint-soft: #f2f7f3;
-    --sage: #7f9d89;
-    --line: #d9e4db;
+::root {
+    /* Variable names are kept from the earlier version, so the rest of the CSS still works.
+       The values now use mocha brown, champagne gold and burnt amber. */
+    --green: #5c3d2e;        /* mocha brown: headings, primary buttons, active links */
+    --green-dark: #43291e;   /* darker mocha for hover */
+    --green-deep: #2a1a12;   /* footer */
+    --mint: #f3e7d3;         /* champagne tint: selected cards, notices */
+    --mint-soft: #f8f1e6;    /* soft champagne: image and icon backgrounds */
+    --sage: #c47a3c;         /* soft amber: hover borders */
+    --line: #e4d5c0;
     --white: #ffffff;
-    --cream: #f6f8f4;
-    --text: #1d2a22;
-    --muted: #5c6b61;
-    --gold: #b49256;
+    --cream: #fbf6ee;
+    --text: #2b1e16;
+    --muted: #6e5b4d;
+    --gold: #9a6b2a;         /* champagne gold for small labels, readable on cream */
+    --amber: #b8571b;        /* burnt amber: Book Now button, active nav underline */
     --error: #b42318;
 }
 
