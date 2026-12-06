@@ -1,10 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Book a salon appointment at Naturals Arumbakkam, Chennai.">
-    <title>Naturals | Salon Appointment Booking</title>
+    <meta name="description" content="Student-designed appointment booking prototype for Naturals Unisex Salon, Arumbakkam.">
+    <title>Naturals | Salon Appointment</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -17,44 +23,82 @@
     </button>
 
     <a href="#" class="logo" onclick="confirmLeave(event)">
-        NATURALS<span>.</span>
+        naturals<span>.</span>
+        <small>UNISEX SALON</small>
     </a>
 
-    <span class="branch-label">ARUMBAKKAM</span>
+    <span class="branch-label">ARUMBAKKAM · CHENNAI</span>
 </header>
 
 <main class="container">
 
-    <!-- WELCOME SCREEN -->
+    <!-- SCREEN 1: WELCOME -->
     <section class="screen active" id="welcomeScreen">
 
-        <p class="eyebrow">NATURALS UNISEX SALON</p>
+        <div class="hero-layout">
+            <div class="hero-copy">
+                <p class="eyebrow">BEAUTY · CARE · CONFIDENCE</p>
 
-        <h1>Book your salon appointment.</h1>
+                <h1>A little time for yourself.</h1>
 
-        <p class="intro">
-            Hair, grooming and makeup.
-            Book your salon appointment in a few simple steps.
-        </p>
+                <p class="intro">
+                    Your beauty appointment, made simple.
+                    Choose a service, select a preferred time
+                    and send your appointment request.
+                </p>
 
-        <button class="primary-btn" onclick="startBooking()">
-            Book Appointment →
-        </button>
+                <button class="primary-btn" onclick="startBooking()">
+                    Book an Appointment <span>→</span>
+                </button>
 
-        <div class="welcome-info">
-            <h3>Naturals Unisex Salon</h3>
-            <p>Arumbakkam Branch, Chennai</p>
+                <div class="hero-note">
+                    <span>✦</span>
+                    A simple appointment booking experience
+                </div>
+            </div>
+
+            <div class="hero-image-wrap">
+                <img
+                    class="hero-image"
+                    src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1100&q=85"
+                    alt="Beauty and salon styling inspiration"
+                >
+                <div class="image-caption">
+                    <span>YOUR MOMENT</span>
+                    <strong>Feel refreshed. Feel confident.</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="welcome-bottom">
+            <div>
+                <span class="mini-label">VISIT US</span>
+                <strong>Naturals Unisex Salon</strong>
+                <p>Arumbakkam, Chennai</p>
+            </div>
+
+            <div>
+                <span class="mini-label">BOOKING</span>
+                <strong>Simple & convenient</strong>
+                <p>Choose your preferred appointment details</p>
+            </div>
+
+            <div>
+                <span class="mini-label">EXPERIENCE</span>
+                <strong>Made around you</strong>
+                <p>A clear and easy booking journey</p>
+            </div>
         </div>
 
     </section>
 
 
-    <!-- BOOKING SCREEN -->
+    <!-- SCREEN 2: BOOKING -->
     <section class="screen" id="bookingScreen">
 
         <div class="booking-heading">
-            <p class="eyebrow">APPOINTMENT REQUEST</p>
-            <h2>Book an Appointment</h2>
+            <p class="eyebrow">YOUR SALON VISIT</p>
+            <h2>Let's plan your appointment.</h2>
             <p class="step-label" id="stepLabel">Step 1 of 4</p>
         </div>
 
@@ -63,82 +107,110 @@
         </div>
 
 
-        <!-- STEP 1: SERVICE SELECTION -->
+        <!-- STEP 1: SERVICE -->
         <div class="booking-step active" id="step1">
 
-            <h3>Choose Your Service</h3>
-            <p class="helper-text">
-                Select the service you would like to book.
-            </p>
+            <div class="section-intro">
+                <div>
+                    <p class="mini-label">STEP 01</p>
+                    <h3>Choose your service</h3>
+                    <p class="helper-text">
+                        Select the service you would like to request.
+                    </p>
+                </div>
+                <span class="section-symbol">✦</span>
+            </div>
 
             <div class="service-group">
-                <h4>Hair Styling</h4>
+                <h4>Hair & Styling</h4>
 
-                <button class="service-card"
-                    onclick="selectService(this, 'Hair Styling')">
+                <button class="service-card" type="button"
+                    onclick="selectService(this, 'Hair Styling')"
+                    aria-pressed="false">
+
                     <span class="service-icon">✂</span>
+
                     <span class="service-info">
                         <strong>Hair Styling</strong>
-                        <small>Duration: To be confirmed</small>
+                        <small>Duration and price to be confirmed</small>
                     </span>
-                    <span class="service-price">Price: To be confirmed</span>
+
+                    <span class="service-arrow">↗</span>
                 </button>
             </div>
 
             <div class="service-group">
-                <h4>Garment Draping</h4>
+                <h4>Special Services</h4>
 
-                <button class="service-card"
-                    onclick="selectService(this, 'Garment Draping')">
-                    <span class="service-icon">✧</span>
+                <button class="service-card" type="button"
+                    onclick="selectService(this, 'Garment Draping')"
+                    aria-pressed="false">
+
+                    <span class="service-icon">◇</span>
+
                     <span class="service-info">
                         <strong>Garment Draping</strong>
-                        <small>Duration: To be confirmed</small>
+                        <small>Duration and price to be confirmed</small>
                     </span>
-                    <span class="service-price">Price: To be confirmed</span>
+
+                    <span class="service-arrow">↗</span>
                 </button>
             </div>
 
             <div class="service-group">
                 <h4>Makeup</h4>
 
-                <button class="service-card"
-                    onclick="selectService(this, 'Regular Makeup')">
-                    <span class="service-icon">✦</span>
+                <button class="service-card" type="button"
+                    onclick="selectService(this, 'Regular Makeup')"
+                    aria-pressed="false">
+
+                    <span class="service-icon">✧</span>
+
                     <span class="service-info">
                         <strong>Regular Makeup</strong>
-                        <small>Duration: To be confirmed</small>
+                        <small>Duration and price to be confirmed</small>
                     </span>
-                    <span class="service-price">Price: To be confirmed</span>
+
+                    <span class="service-arrow">↗</span>
                 </button>
 
-                <button class="service-card"
-                    onclick="selectService(this, 'HD Makeup')">
-                    <span class="service-icon">✦</span>
+                <button class="service-card" type="button"
+                    onclick="selectService(this, 'HD Makeup')"
+                    aria-pressed="false">
+
+                    <span class="service-icon">✧</span>
+
                     <span class="service-info">
                         <strong>HD Makeup</strong>
-                        <small>Duration: To be confirmed</small>
+                        <small>Duration and price to be confirmed</small>
                     </span>
-                    <span class="service-price">Price: To be confirmed</span>
+
+                    <span class="service-arrow">↗</span>
                 </button>
 
-                <button class="service-card"
-                    onclick="selectService(this, 'Airbrush Makeup')">
-                    <span class="service-icon">✦</span>
+                <button class="service-card" type="button"
+                    onclick="selectService(this, 'Airbrush Makeup')"
+                    aria-pressed="false">
+
+                    <span class="service-icon">✧</span>
+
                     <span class="service-info">
                         <strong>Airbrush Makeup</strong>
-                        <small>Duration: To be confirmed</small>
+                        <small>Duration and price to be confirmed</small>
                     </span>
-                    <span class="service-price">Price: To be confirmed</span>
+
+                    <span class="service-arrow">↗</span>
                 </button>
             </div>
 
             <p class="error-message" id="serviceError" role="alert"></p>
 
-            <button class="primary-btn" id="serviceContinue"
-                onclick="goToStep(2)" disabled>
-                Continue →
-            </button>
+            <div class="button-row button-row-end">
+                <button class="primary-btn" id="serviceContinue"
+                    type="button" onclick="goToStep(2)" disabled>
+                    Continue <span>→</span>
+                </button>
+            </div>
 
         </div>
 
@@ -146,30 +218,45 @@
         <!-- STEP 2: DATE AND TIME -->
         <div class="booking-step" id="step2">
 
-            <h3>Select Date & Time</h3>
-            <p class="helper-text">
-                Choose your preferred appointment date and time.
-            </p>
+            <div class="section-intro">
+                <div>
+                    <p class="mini-label">STEP 02</p>
+                    <h3>Select date & time</h3>
+                    <p class="helper-text">
+                        Choose a preferred date and time for your visit.
+                    </p>
+                </div>
+                <span class="section-symbol">◷</span>
+            </div>
 
-            <h4>Available Dates</h4>
-            <div class="date-grid" id="dateGrid"></div>
+            <div class="selection-panel">
+                <h4>Choose a date</h4>
+                <p class="helper-text">Select one of the next seven days.</p>
+                <div class="date-grid" id="dateGrid"></div>
+            </div>
 
-            <h4>Available Time Slots</h4>
-            <div class="time-grid" id="timeGrid"></div>
+            <div class="selection-panel">
+                <h4>Choose a time</h4>
+                <p class="helper-text">
+                    Select a preferred time slot.
+                </p>
+                <div class="time-grid" id="timeGrid"></div>
+            </div>
 
             <p class="slot-note">
-                Some slots are unavailable in this demo. This is sample data.
+                Unavailable slots shown here are sample demo data,
+                not live salon availability.
             </p>
 
             <p class="error-message" id="dateError" role="alert"></p>
 
             <div class="button-row">
-                <button class="secondary-btn" onclick="goToStep(1)">
-                    ← Back
-                </button>
+                <button class="secondary-btn" type="button"
+                    onclick="goToStep(1)">← Back</button>
 
-                <button class="primary-btn" onclick="goToStep(3)">
-                    Continue →
+                <button class="primary-btn" type="button"
+                    onclick="goToStep(3)">
+                    Continue <span>→</span>
                 </button>
             </div>
 
@@ -179,50 +266,56 @@
         <!-- STEP 3: CUSTOMER DETAILS -->
         <div class="booking-step" id="step3">
 
-            <h3>Your Details</h3>
-            <p class="helper-text">
-                Enter your contact information for the booking request.
-            </p>
-
-            <form id="customerForm" novalidate
-                onsubmit="event.preventDefault(); validateDetails() && goToStep(4);">
-
-                <label for="customerName">Full Name</label>
-                <input type="text" id="customerName"
-                    placeholder="Enter your full name"
-                    autocomplete="name">
-                <p class="error-message" id="nameError" role="alert"></p>
-
-                <label for="phone">Phone Number</label>
-                <input type="tel" id="phone"
-                    placeholder="10-digit mobile number"
-                    inputmode="numeric"
-                    autocomplete="tel"
-                    maxlength="10">
-                <p class="error-message" id="phoneError" role="alert"></p>
-
-                <label for="email">Email Address (Optional)</label>
-                <input type="email" id="email"
-                    placeholder="Enter your email"
-                    autocomplete="email">
-                <p class="error-message" id="emailError" role="alert"></p>
-
-                <label for="message">Additional Message (Optional)</label>
-                <textarea id="message"
-                    placeholder="Any special request?"></textarea>
-
-                <div class="button-row">
-                    <button type="button" class="secondary-btn"
-                        onclick="goToStep(2)">
-                        ← Back
-                    </button>
-
-                    <button type="submit" class="primary-btn">
-                        Review Booking →
-                    </button>
+            <div class="section-intro">
+                <div>
+                    <p class="mini-label">STEP 03</p>
+                    <h3>Your details</h3>
+                    <p class="helper-text">
+                        Enter your contact details for this demo request.
+                    </p>
                 </div>
+                <span class="section-symbol">♡</span>
+            </div>
 
-            </form>
+            <div class="form-panel">
+                <form id="customerForm" novalidate
+                    onsubmit="event.preventDefault(); validateDetails() && goToStep(4);">
+
+                    <label for="customerName">Full Name</label>
+                    <input type="text" id="customerName"
+                        placeholder="Enter your full name"
+                        autocomplete="name">
+                    <p class="error-message" id="nameError" role="alert"></p>
+
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone"
+                        placeholder="10-digit mobile number"
+                        inputmode="numeric"
+                        autocomplete="tel"
+                        maxlength="10">
+                    <p class="error-message" id="phoneError" role="alert"></p>
+
+                    <label for="email">Email Address <span>(Optional)</span></label>
+                    <input type="email" id="email"
+                        placeholder="Enter your email"
+                        autocomplete="email">
+                    <p class="error-message" id="emailError" role="alert"></p>
+
+                    <label for="message">Additional Message <span>(Optional)</span></label>
+                    <textarea id="message"
+                        placeholder="Any special request?"></textarea>
+
+                    <div class="button-row">
+                        <button type="button" class="secondary-btn"
+                            onclick="goToStep(2)">← Back</button>
+
+                        <button type="submit" class="primary-btn">
+                            Review Booking <span>→</span>
+                        </button>
+                    </div>
+
+                </form>
+            </div>
 
         </div>
 
@@ -230,18 +323,23 @@
         <!-- STEP 4: BOOKING SUMMARY -->
         <div class="booking-step" id="step4">
 
-            <h3>Review Your Appointment</h3>
-            <p class="helper-text">
-                Check your details before submitting your request.
-            </p>
+            <div class="section-intro">
+                <div>
+                    <p class="mini-label">STEP 04</p>
+                    <h3>Review your appointment</h3>
+                    <p class="helper-text">
+                        Check your details before submitting your request.
+                    </p>
+                </div>
+                <span class="section-symbol">✓</span>
+            </div>
 
             <div class="summary-card">
 
                 <div class="summary-heading">
                     <h4>Selected Service</h4>
-                    <button class="edit-btn" onclick="goToStep(1)">
-                        Edit
-                    </button>
+                    <button type="button" class="edit-btn"
+                        onclick="goToStep(1)">Edit</button>
                 </div>
                 <p id="summaryService">Not selected</p>
 
@@ -249,9 +347,8 @@
 
                 <div class="summary-heading">
                     <h4>Appointment Date & Time</h4>
-                    <button class="edit-btn" onclick="goToStep(2)">
-                        Edit
-                    </button>
+                    <button type="button" class="edit-btn"
+                        onclick="goToStep(2)">Edit</button>
                 </div>
                 <p id="summaryDate">Not selected</p>
                 <p id="summaryTime">Not selected</p>
@@ -260,9 +357,8 @@
 
                 <div class="summary-heading">
                     <h4>Customer Details</h4>
-                    <button class="edit-btn" onclick="goToStep(3)">
-                        Edit
-                    </button>
+                    <button type="button" class="edit-btn"
+                        onclick="goToStep(3)">Edit</button>
                 </div>
                 <p id="summaryName">Not entered</p>
                 <p id="summaryPhone">Not entered</p>
@@ -276,20 +372,21 @@
 
             </div>
 
-            <p class="helper-text">
-                Submitting this form creates a demo booking request.
-                It does not reserve a real appointment.
-            </p>
+            <div class="notice-panel">
+                This is a student prototype. Submitting the form
+                creates a demo request only and does not reserve
+                a real salon appointment.
+            </div>
 
             <p class="error-message" id="reviewError" role="alert"></p>
 
             <div class="button-row">
-                <button class="secondary-btn" onclick="goToStep(3)">
-                    ← Back
-                </button>
+                <button class="secondary-btn" type="button"
+                    onclick="goToStep(3)">← Back</button>
 
-                <button class="primary-btn" onclick="confirmBooking()">
-                    Submit Request
+                <button class="primary-btn" type="button"
+                    onclick="confirmBooking()">
+                    Submit Request <span>→</span>
                 </button>
             </div>
 
@@ -298,7 +395,7 @@
     </section>
 
 
-    <!-- CONFIRMATION SCREEN -->
+    <!-- SCREEN 6: CONFIRMATION -->
     <section class="screen" id="confirmationScreen">
 
         <div class="confirmation-card">
@@ -307,19 +404,19 @@
 
             <p class="eyebrow">THANK YOU</p>
 
-            <h2>Booking Request Received!</h2>
+            <h2>Your request has been received.</h2>
 
-            <p>
-                Your appointment request has been recorded in this demo.
-                Please contact the salon to confirm availability.
+            <p class="confirmation-intro">
+                Your demo appointment request has been recorded.
+                Please contact the salon to confirm actual availability.
             </p>
 
             <div class="reference-box">
-                <small>YOUR REFERENCE NUMBER</small>
+                <span class="mini-label">YOUR REFERENCE NUMBER</span>
                 <h3 id="referenceNumber">NAT-000000</h3>
             </div>
 
-            <div class="summary-card">
+            <div class="summary-card confirmation-details">
                 <h4>Appointment Details</h4>
                 <p id="confirmService"></p>
                 <p id="confirmDate"></p>
@@ -334,21 +431,22 @@
                     Arumbakkam, Chennai – 600023.
                 </p>
 
-                <h4>Contact the Salon</h4>
-                <p>[confirm with salon]</p>
+                <h4>Contact</h4>
+                <p>Contact details to be confirmed with the branch.</p>
             </div>
 
-            <button class="primary-btn" onclick="addToCalendar()">
+            <button class="primary-btn" type="button"
+                onclick="addToCalendar()">
                 Add to Calendar
             </button>
 
-            <button class="text-btn" onclick="goHome()">
+            <button class="text-btn" type="button"
+                onclick="goHome()">
                 ← Back to Home
             </button>
 
             <p class="helper-text">
-                This is a student UI/UX prototype.
-                The reference number is for demonstration only.
+                Student UI/UX prototype · Reference number for demonstration only.
             </p>
 
         </div>
@@ -358,9 +456,11 @@
 </main>
 
 
-<footer>
-    <h3>NATURALS.</h3>
-    <p>Arumbakkam Branch, Chennai</p>
+<footer class="footer">
+    <a href="#" class="footer-logo" onclick="confirmLeave(event)">
+        naturals.
+    </a>
+    <p>Arumbakkam Branch · Chennai</p>
     <p>Student UI/UX Design Project – Future Interns Task 2</p>
     <p>© 2026 Appointment Booking App Concept</p>
 </footer>
