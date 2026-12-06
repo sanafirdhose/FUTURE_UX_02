@@ -771,7 +771,7 @@ hr {
     .button-row-end { width: 100%; }
 
     .confirmation-card { padding: 26px 18px; }
-   .confirmation-details a {
+    .confirmation-details a {
     color: var(--amber-dark);
     font-weight: 700;
     text-decoration: underline;
