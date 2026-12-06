@@ -129,49 +129,65 @@ function isPastSlot(dateValue, time) {
 }
 
 function renderTimeGrid() {
-    const grid = document.getElementById("timeGrid");
-    grid.innerHTML = "";
+    const container = document.getElementById("timeGrid");
+    container.innerHTML = "";
 
     const day = selectedDate ? daysFromToday(selectedDate) : -1;
 
+    const table = document.createElement("table");
+    table.className = "slot-table";
+    table.innerHTML =
+        '<thead><tr><th scope="col">Time</th><th scope="col">Status</th></tr></thead>';
+
+    const body = document.createElement("tbody");
+
     timeSlots.forEach(time => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "time-chip";
-        btn.textContent = time;
 
         const unavailable = !!selectedDate && (
             isPastSlot(selectedDate, time) ||
             (day >= 0 && (bookedSlots[day] || []).includes(time))
         );
 
-        if (!selectedDate) {
-            btn.disabled = true;
-            btn.title = "Select a date first";
-        } else if (unavailable) {
-            btn.disabled = true;
-            btn.classList.add("unavailable");
-            btn.textContent = time + " · Unavailable";
-            btn.title = "Unavailable in this demo";
-        } else {
-            btn.addEventListener("click", () => selectTime(btn, time));
+        const isSelected = selectedTime === time && !unavailable;
+
+        let status = "Available";
+        if (!selectedDate) status = "Select a date first";
+        else if (unavailable) status = "Unavailable";
+
+        const row = document.createElement("tr");
+        row.className = "slot-row" +
+            (unavailable ? " unavailable" : "") +
+            (isSelected ? " selected" : "");
+        row.setAttribute("aria-pressed", String(isSelected));
+        row.innerHTML = `<td>${time}</td><td>${status}</td>`;
+
+        if (selectedDate && !unavailable) {
+            row.tabIndex = 0;
+            row.addEventListener("click", () => selectTime(row, time));
+            row.addEventListener("keydown", e => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    selectTime(row, time);
+                }
+            });
         }
 
-        const isSelected = selectedTime === time && !unavailable;
-        if (isSelected) btn.classList.add("selected");
-        btn.setAttribute("aria-pressed", String(isSelected));
-
-        grid.appendChild(btn);
+        body.appendChild(row);
     });
+
+    table.appendChild(body);
+    container.appendChild(table);
+}
 }
 
-function selectTime(button, time) {
+function selectTime(row, time) {
+
     if (bookingSubmitted || !selectedDate) return;
+
     selectedTime = time;
-    markSelected(".time-chip", button);
+    markSelected(".slot-row", row);
     document.getElementById("dateError").textContent = "";
 }
-
 
 // ===== STEP 2: DETAILS VALIDATION =====
 
