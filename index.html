@@ -19,14 +19,14 @@
         <a href="#" data-page="servicesScreen" onclick="openPage('servicesScreen'); return false;">Services</a>
         <a href="#" data-page="contactScreen" onclick="openPage('contactScreen'); return false;">Contact</a>
     </nav>
-    <button class="primary-btn nav-book" type="button" onclick="startBooking()">Book Now</button>
+    <button class="nav-book" type="button" onclick="startBooking()">Book Now</button>
 </header>
 
 <main class="container">
 
     <!-- HOME -->
     <section class="screen active" id="homeScreen">
-        <div class="home-hero">
+        <div class="hero-band">
             <div class="home-text">
                 <p class="eyebrow">ARUMBAKKAM · CHENNAI</p>
                 <h1>Naturals Unisex Salon</h1>
@@ -36,7 +36,7 @@
                 </p>
                 <div class="hero-actions">
                     <button class="primary-btn" type="button" onclick="startBooking()">Book Now <span>→</span></button>
-                    <button class="secondary-btn" type="button" onclick="openPage('servicesScreen')">View Services</button>
+                    <button class="ghost-btn" type="button" onclick="openPage('servicesScreen')">View Services</button>
                 </div>
             </div>
             <div class="home-image">
@@ -53,30 +53,31 @@
             <p class="helper-text">All prices in ₹.</p>
         </div>
 
-        <div class="service-list">
-            <div class="list-group">
-                <h3>Men's</h3>
-                <div class="price-row"><span>Haircut</span><strong>₹100</strong></div>
-                <div class="price-row"><span>Hair styling &amp; hair-do</span><strong>₹150</strong></div>
-                <div class="price-row"><span>Hair colouring</span><strong>₹250</strong></div>
-                <div class="price-row"><span>Hair spa</span><strong>₹300</strong></div>
-                <div class="price-row"><span>Massage</span><strong>₹200</strong></div>
-                <div class="price-row"><span>Hands &amp; feet spa</span><strong>₹250</strong></div>
+        <div class="gender-grid">
+            <div class="gender-col">
+                <img class="gender-img" src="images/men.jpg" alt="Men's services at Naturals Unisex Salon">
+                <h3 class="gender-title">Men</h3>
+                <div class="list-group">
+                    <div class="price-row"><span>Haircut</span><strong>₹100</strong></div>
+                    <div class="price-row"><span>Hair styling &amp; hair-do</span><strong>₹150</strong></div>
+                    <div class="price-row"><span>Hair colouring</span><strong>₹250</strong></div>
+                    <div class="price-row"><span>Hair spa</span><strong>₹300</strong></div>
+                    <div class="price-row"><span>Massage</span><strong>₹200</strong></div>
+                    <div class="price-row"><span>Hands &amp; feet spa</span><strong>₹250</strong></div>
+                </div>
             </div>
 
-            <div class="list-group">
-                <h3>Women's</h3>
-                <div class="price-row"><span>Haircut</span><strong>₹200</strong></div>
-                <div class="price-row"><span>Hair styling &amp; hair-do</span><strong>₹250</strong></div>
-                <div class="price-row"><span>Hair colouring</span><strong>₹250</strong></div>
-                <div class="price-row"><span>Hair spa</span><strong>₹300</strong></div>
-                <div class="price-row"><span>Massage</span><strong>₹300</strong></div>
-                <div class="price-row"><span>Hands &amp; feet spa</span><strong>₹300</strong></div>
-            </div>
-
-            <div class="list-group">
-                <h3>Hair Treatments</h3>
-                <div class="price-row"><span>Hair treatments</span><strong>Price to be confirmed</strong></div>
+            <div class="gender-col">
+                <img class="gender-img" src="images/women.jpg" alt="Women's services at Naturals Unisex Salon">
+                <h3 class="gender-title">Women</h3>
+                <div class="list-group">
+                    <div class="price-row"><span>Haircut</span><strong>₹200</strong></div>
+                    <div class="price-row"><span>Hair styling &amp; hair-do</span><strong>₹250</strong></div>
+                    <div class="price-row"><span>Hair colouring</span><strong>₹250</strong></div>
+                    <div class="price-row"><span>Hair spa</span><strong>₹300</strong></div>
+                    <div class="price-row"><span>Massage</span><strong>₹300</strong></div>
+                    <div class="price-row"><span>Hands &amp; feet spa</span><strong>₹300</strong></div>
+                </div>
             </div>
         </div>
 
@@ -170,15 +171,6 @@
                 </button>
             </div>
 
-            <h4>Hair Treatments</h4>
-            <div class="service-grid">
-                <button class="service-card" type="button" onclick="selectService(this, 'Hair Treatments')" aria-pressed="false">
-                    <span class="service-thumb"><img src="images/services/hair-treatments.jpg" alt="" loading="lazy"></span>
-                    <span class="service-info"><strong>Hair Treatments</strong><small>Price to be confirmed</small></span>
-                    <span class="service-arrow">↗</span>
-                </button>
-            </div>
-
             <p class="error-message" id="serviceError" role="alert"></p>
 
             <div class="button-row button-row-end">
@@ -219,7 +211,7 @@
             </div>
         </div>
 
-        <!-- STEP 3: DATE AND TIME SLOT -->
+        <!-- STEP 3: DATE AND TIME -->
         <div class="booking-step" id="step3">
             <h3>Select date &amp; time</h3>
             <p class="helper-text">Choose a date, then a time slot.</p>
@@ -231,7 +223,7 @@
 
             <div class="selection-panel">
                 <h4>Choose a time slot</h4>
-                <div class="time-grid" id="timeGrid"></div>
+                <div id="timeGrid"></div>
             </div>
 
             <p class="slot-note">Unavailable slots are sample demo data, not live salon availability.</p>
