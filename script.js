@@ -1,11 +1,17 @@
-// NATURALS SALON - APPOINTMENT BOOKING
+// NATURALS UNISEX SALON - APPOINTMENT BOOKING
 // Future Interns UI/UX Task 2
 
-let selectedService = "", selectedDate = "", selectedTime = "", preferredPeriod = "";
-let customerName = "", customerPhone = "", customerEmail = "";
-let bookingReference = "", currentStep = 1, bookingSubmitted = false;
+let selectedService = "";
+let selectedDate = "";
+let selectedTime = "";
+let customerName = "";
+let customerPhone = "";
+let customerEmail = "";
+let bookingReference = "";
+let currentStep = 1;
+let bookingSubmitted = false;
 
-// Demo slots. Replace with real branch hours after confirmation.
+// Demo time slots. Replace with real branch hours after confirmation.
 const timeSlots = [
     "10:00 AM", "11:00 AM", "12:00 PM", "01:00 PM", "02:00 PM", "03:00 PM",
     "04:00 PM", "05:00 PM", "06:00 PM", "07:00 PM", "08:00 PM"
@@ -20,9 +26,11 @@ const bookedSlots = { 1: ["11:00 AM"], 2: ["02:00 PM"], 4: ["04:00 PM"], 5: ["12
 function showScreen(screenId) {
     document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
     document.getElementById(screenId).classList.add("active");
-    document.querySelectorAll(".nav-links a").forEach(a =>
-        a.classList.toggle("active", a.dataset.page === screenId)
-    );
+
+    document.querySelectorAll(".nav-links a").forEach(a => {
+        a.classList.toggle("active", a.dataset.page === screenId);
+    });
+
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -37,52 +45,54 @@ function startBooking() {
 }
 
 
-// ===== SELECTION HELPERS =====
+// ===== HELPERS =====
 
-function markSelected(selector, button) {
+function markSelected(selector, element) {
     document.querySelectorAll(selector).forEach(el => {
         el.classList.remove("selected");
         el.setAttribute("aria-pressed", "false");
     });
-    button.classList.add("selected");
-    button.setAttribute("aria-pressed", "true");
+    element.classList.add("selected");
+    element.setAttribute("aria-pressed", "true");
+}
+
+function getLocalDate(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+}
+
+// Days between today and a YYYY-MM-DD value
+function daysFromToday(value) {
+    const [y, m, d] = value.split("-").map(Number);
+    const now = new Date();
+    const diff = Date.UTC(y, m - 1, d) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round(diff / 86400000);
+}
+
+function formatSelectedDate(value) {
+    if (!value) return "Not selected";
+    return new Date(value + "T00:00:00").toLocaleDateString("en-IN", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
+    });
 }
 
 
-// ===== STEP 1: SERVICE AND TIME OF DAY =====
+// ===== STEP 1: SERVICE =====
 
 function selectService(button, serviceName) {
     if (bookingSubmitted) return;
+
     markSelected(".service-card", button);
     selectedService = serviceName;
+
     document.getElementById("serviceContinue").disabled = false;
     document.getElementById("serviceError").textContent = "";
 }
 
-function selectPeriod(button, period) {
-    if (bookingSubmitted) return;
-    markSelected(".period-chip", button);
-    preferredPeriod = period;
-}
-
 
 // ===== STEP 3: DATE AND TIME =====
-
-function getLocalDate(date) {
-    return [
-        date.getFullYear(),
-        String(date.getMonth() + 1).padStart(2, "0"),
-        String(date.getDate()).padStart(2, "0")
-    ].join("-");
-}
-
-function daysFromToday(dateValue) {
-    const [y, m, d] = dateValue.split("-").map(Number);
-    const t = new Date();
-    return Math.round(
-        (Date.UTC(y, m - 1, d) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 86400000
-    );
-}
 
 function renderDateGrid() {
     const grid = document.getElementById("dateGrid");
@@ -102,6 +112,11 @@ function renderDateGrid() {
             `<strong>${date.getDate()}</strong>` +
             `<small>${date.toLocaleDateString("en-IN", { month: "short" })}</small>`;
 
+        if (value === selectedDate) {
+            btn.classList.add("selected");
+            btn.setAttribute("aria-pressed", "true");
+        }
+
         btn.addEventListener("click", () => selectDate(value, btn));
         grid.appendChild(btn);
     }
@@ -111,28 +126,30 @@ function renderDateGrid() {
 
 function selectDate(value, button) {
     if (bookingSubmitted) return;
+
     selectedDate = value;
     selectedTime = "";
+
     markSelected(".date-chip", button);
     document.getElementById("dateError").textContent = "";
     renderTimeGrid();
 }
 
-// True if the slot has already passed today.
-function isPastSlot(dateValue, time) {
-    const now = new Date();
-    if (dateValue !== getLocalDate(now)) return false;
+// True if the slot time has already passed today
+function isPastSlot(value, time) {
+    if (value !== getLocalDate(new Date())) return false;
 
-    const [, h, m, period] = time.match(/^(\d{1,2}):(\d{2})\s(AM|PM)$/);
-    const hour = (Number(h) % 12) + (period === "PM" ? 12 : 0);
-    return hour * 60 + Number(m) <= now.getHours() * 60 + now.getMinutes();
+    const match = time.match(/^(\d{1,2}):(\d{2})\s(AM|PM)$/);
+    let hour = Number(match[1]) % 12;
+    if (match[3] === "PM") hour += 12;
+
+    const now = new Date();
+    return hour * 60 + Number(match[2]) <= now.getHours() * 60 + now.getMinutes();
 }
 
 function renderTimeGrid() {
     const container = document.getElementById("timeGrid");
     container.innerHTML = "";
-
-    const day = selectedDate ? daysFromToday(selectedDate) : -1;
 
     const table = document.createElement("table");
     table.className = "slot-table";
@@ -140,9 +157,9 @@ function renderTimeGrid() {
         '<thead><tr><th scope="col">Time</th><th scope="col">Status</th></tr></thead>';
 
     const body = document.createElement("tbody");
+    const day = selectedDate ? daysFromToday(selectedDate) : -1;
 
     timeSlots.forEach(time => {
-
         const unavailable = !!selectedDate && (
             isPastSlot(selectedDate, time) ||
             (day >= 0 && (bookedSlots[day] || []).includes(time))
@@ -178,10 +195,8 @@ function renderTimeGrid() {
     table.appendChild(body);
     container.appendChild(table);
 }
-}
 
 function selectTime(row, time) {
-
     if (bookingSubmitted || !selectedDate) return;
 
     selectedTime = time;
@@ -189,52 +204,49 @@ function selectTime(row, time) {
     document.getElementById("dateError").textContent = "";
 }
 
+
 // ===== STEP 2: DETAILS VALIDATION =====
 
 function validateDetails() {
-    const fields = [
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const email = document.getElementById("email").value.trim();
+
+    const checks = [
         {
             input: "customerName", error: "nameError",
-            ok: v => v.length >= 2,
+            ok: name.length >= 2,
             msg: "Please enter your full name (at least 2 letters)."
         },
         {
             input: "phone", error: "phoneError",
-            ok: v => /^[6-9][0-9]{9}$/.test(v),
+            ok: /^[6-9][0-9]{9}$/.test(phone),
             msg: "Please enter a valid 10-digit mobile number."
         },
         {
             input: "email", error: "emailError",
-            ok: v => v === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+            ok: email === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),
             msg: "Please enter a valid email address."
         }
     ];
 
-    let valid = true;
     let firstInvalid = null;
 
-    fields.forEach(f => {
-        const el = document.getElementById(f.input);
-        const value = el.value.trim();
-        const ok = f.ok(value);
-
-        document.getElementById(f.error).textContent = ok ? "" : f.msg;
-        el.setAttribute("aria-invalid", String(!ok));
-
-        if (!ok) {
-            valid = false;
-            firstInvalid = firstInvalid || el;
-        }
+    checks.forEach(c => {
+        const el = document.getElementById(c.input);
+        document.getElementById(c.error).textContent = c.ok ? "" : c.msg;
+        el.setAttribute("aria-invalid", String(!c.ok));
+        if (!c.ok && !firstInvalid) firstInvalid = el;
     });
 
-    if (!valid) {
+    if (firstInvalid) {
         firstInvalid.focus();
         return false;
     }
 
-    customerName = document.getElementById("customerName").value.trim();
-    customerPhone = document.getElementById("phone").value.trim();
-    customerEmail = document.getElementById("email").value.trim();
+    customerName = name;
+    customerPhone = phone;
+    customerEmail = email;
     return true;
 }
 
@@ -284,15 +296,8 @@ function goToStep(stepNumber) {
 
 // ===== REVIEW =====
 
-function formatSelectedDate(dateValue) {
-    if (!dateValue) return "Not selected";
-    return new Date(dateValue + "T00:00:00").toLocaleDateString("en-IN", {
-        weekday: "long", day: "numeric", month: "long", year: "numeric"
-    });
-}
-
 function fillSummary() {
-   document.getElementById("summaryService").textContent = selectedService;
+    document.getElementById("summaryService").textContent = selectedService;
     document.getElementById("summaryDate").textContent = formatSelectedDate(selectedDate);
     document.getElementById("summaryTime").textContent = selectedTime;
     document.getElementById("summaryName").textContent = customerName;
@@ -321,10 +326,8 @@ function confirmBooking() {
     bookingReference = "NAT-" + Math.floor(100000 + Math.random() * 900000);
 
     document.getElementById("referenceNumber").textContent = bookingReference;
-    document.getElementById("confirmService").textContent =
-        "Service: " + selectedService;
-    document.getElementById("confirmDate").textContent =
-        "Date: " + formatSelectedDate(selectedDate);
+    document.getElementById("confirmService").textContent = "Service: " + selectedService;
+    document.getElementById("confirmDate").textContent = "Date: " + formatSelectedDate(selectedDate);
     document.getElementById("confirmTime").textContent = "Time: " + selectedTime;
 
     showScreen("confirmationScreen");
@@ -351,7 +354,6 @@ function goHome() {
     selectedService = "";
     selectedDate = "";
     selectedTime = "";
-    preferredPeriod = "";
     customerName = "";
     customerPhone = "";
     customerEmail = "";
@@ -361,7 +363,7 @@ function goHome() {
 
     document.getElementById("customerForm").reset();
 
-    document.querySelectorAll(".service-card, .period-chip, .date-chip, .time-chip").forEach(el => {
+    document.querySelectorAll(".service-card, .date-chip, .slot-row").forEach(el => {
         el.classList.remove("selected");
         el.setAttribute("aria-pressed", "false");
     });
