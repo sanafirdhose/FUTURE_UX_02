@@ -276,8 +276,7 @@ function formatSelectedDate(dateValue) {
 }
 
 function fillSummary() {
-    document.getElementById("summaryService").textContent = selectedService;
-    document.getElementById("summaryPeriod").textContent = preferredPeriod || "Any time";
+   document.getElementById("summaryService").textContent = selectedService;
     document.getElementById("summaryDate").textContent = formatSelectedDate(selectedDate);
     document.getElementById("summaryTime").textContent = selectedTime;
     document.getElementById("summaryName").textContent = customerName;
@@ -307,8 +306,7 @@ function confirmBooking() {
 
     document.getElementById("referenceNumber").textContent = bookingReference;
     document.getElementById("confirmService").textContent =
-        "Service: " + selectedService +
-        (preferredPeriod ? " · Preferred: " + preferredPeriod : "");
+        "Service: " + selectedService;
     document.getElementById("confirmDate").textContent =
         "Date: " + formatSelectedDate(selectedDate);
     document.getElementById("confirmTime").textContent = "Time: " + selectedTime;
